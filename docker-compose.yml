@@ -9,7 +9,11 @@ services:
       # - "5157:8443"
     environment:
       - ASPNETCORE_ENVIRONMENT=Development
+      - ConnectionStrings__DefaultConnection=Host=postgres;Port=5432;Database=taskmanager;Username=taskmanager_user;Password=taskmanager_pass
       # - ASPNETCORE_URLS=http://+:8080;https://+:8443
+    depends_on:
+      postgres:
+        condition: service_healthy
     restart: unless-stopped
 
   task-manager-app:
@@ -22,4 +26,25 @@ services:
     depends_on:
       - task-manager-api
     restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: task-manager-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_DB=taskmanager
+      - POSTGRES_USER=taskmanager_user
+      - POSTGRES_PASSWORD=taskmanager_pass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U taskmanager_user -d taskmanager"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
 
