@@ -1,0 +1,112 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-md w-full space-y-8">
+    <div>
+      <h2 class="mt-6 text-center text-3xl font-extrabold text-gray-900">Create your account</h2>
+      <p class="mt-2 text-center text-sm text-gray-600">
+        Or
+        <a routerLink="/login" class="font-medium text-blue-600 hover:text-blue-500">
+          sign in to existing account
+        </a>
+      </p>
+    </div>
+
+    <form class="mt-8 space-y-6" (ngSubmit)="onSubmit()">
+      @if (errorMessage()) {
+        <div class="rounded-md bg-red-50 p-4">
+          <div class="flex">
+            <div class="ml-3">
+              <h3 class="text-sm font-medium text-red-800">{{ errorMessage() }}</h3>
+            </div>
+          </div>
+        </div>
+      }
+
+      <div class="space-y-4">
+        <div>
+          <label for="username" class="block text-sm font-medium text-gray-700">Username</label>
+          <input
+            id="username"
+            name="username"
+            type="text"
+            required
+            [value]="registerRequest().username"
+            (input)="updateField('username', $any($event.target).value)"
+            class="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+            placeholder="Username"
+          />
+        </div>
+
+        <div>
+          <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            required
+            [value]="registerRequest().email"
+            (input)="updateField('email', $any($event.target).value)"
+            class="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+            placeholder="Email address"
+          />
+        </div>
+
+        <div>
+          <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            required
+            [value]="registerRequest().password"
+            (input)="updateField('password', $any($event.target).value)"
+            class="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+            placeholder="Password (min 8 characters)"
+          />
+          <p class="mt-1 text-xs text-gray-500">
+            Must contain uppercase, lowercase, number, and special character
+          </p>
+        </div>
+
+        <div>
+          <label for="firstName" class="block text-sm font-medium text-gray-700">First Name (Optional)</label>
+          <input
+            id="firstName"
+            name="firstName"
+            type="text"
+            [value]="registerRequest().firstName || ''"
+            (input)="updateField('firstName', $any($event.target).value)"
+            class="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+            placeholder="First name"
+          />
+        </div>
+
+        <div>
+          <label for="lastName" class="block text-sm font-medium text-gray-700">Last Name (Optional)</label>
+          <input
+            id="lastName"
+            name="lastName"
+            type="text"
+            [value]="registerRequest().lastName || ''"
+            (input)="updateField('lastName', $any($event.target).value)"
+            class="mt-1 appearance-none relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 rounded-md focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+            placeholder="Last name"
+          />
+        </div>
+      </div>
+
+      <div>
+        <button
+          type="submit"
+          [disabled]="isLoading()"
+          class="group relative w-full flex justify-center py-2 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          @if (isLoading()) {
+            <span>Creating account...</span>
+          } @else {
+            <span>Create account</span>
+          }
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
