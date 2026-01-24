@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/backend/">
+    <Project Path="task-manager-api/task-manager-api.csproj" />
+  </Folder>
+</Solution>

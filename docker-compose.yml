@@ -1,0 +1,25 @@
+services:
+  task-manager-api:
+    build:
+      context: ./backend/task-manager-api
+      dockerfile: Dockerfile
+    container_name: task-manager-api
+    ports:
+      - "8080:8080"
+      # - "5157:8443"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      # - ASPNETCORE_URLS=http://+:8080;https://+:8443
+    restart: unless-stopped
+
+  task-manager-app:
+    build:
+      context: ./frontend/task-manager-app
+      dockerfile: Dockerfile
+    container_name: task-manager-app
+    ports:
+      - "80:80"
+    depends_on:
+      - task-manager-api
+    restart: unless-stopped
+
