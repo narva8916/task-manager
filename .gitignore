@@ -208,3 +208,5 @@ Icon
 *.swo
 *~
 .DS_Store
+
+.github
