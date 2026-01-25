@@ -23,7 +23,7 @@ VALUES (
     gen_random_uuid(),
     'admin',
     'admin@taskmanager.com',
-    '$2a$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxMQJqhN8/LewY5GyYfZRw8bxHK',
+    '$2a$12$NOOAtQRGtWbg7F4JZjjFJO2aDSvYBPErnZ7IyExeCuc6FxGAUnPre',
     'Admin',
     'User'
 ) ON CONFLICT ("Username") DO NOTHING;

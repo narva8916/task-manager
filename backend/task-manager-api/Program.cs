@@ -6,6 +6,10 @@ using TaskManagerApi.Configuration;
 using TaskManagerApi.Data;
 using TaskManagerApi.Services.Implementations;
 using TaskManagerApi.Services.Interfaces;
+using TaskManagerApi.Repositories.Implementations;
+using TaskManagerApi.Repositories.Interfaces;
+
+AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -44,8 +48,13 @@ builder.Services.AddAuthentication(options =>
 
 builder.Services.AddAuthorization();
 
+builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+builder.Services.AddScoped<ITaskRepository, TaskRepository>();
+
 builder.Services.AddScoped<IAuthService, AuthService>();
 builder.Services.AddScoped<IJwtTokenService, JwtTokenService>();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
+builder.Services.AddScoped<ITaskService, TaskService>();
 
 builder.Services.AddCors(options =>
 {
